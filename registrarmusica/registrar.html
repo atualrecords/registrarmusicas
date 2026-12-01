@@ -481,7 +481,7 @@
             </p>
           </div>
 
-          <a href="${linkPagamento}" target="_blank" onclick="if(typeof gtag === 'function') gtag('event', 'inicio_pagamento');"
+          <a href="${linkPagamento}" target="_blank" rel="noopener noreferrer" id="pagarAgora"
             class="inline-block mt-6 bg-green-500 hover:bg-green-400 text-black font-bold px-8 py-4 rounded-2xl">
             Pagar agora
           </a>
@@ -503,6 +503,19 @@
             </a>
           </div>
         `
+
+        document.getElementById('pagarAgora').addEventListener('click', function(){
+          try {
+            if (typeof gtag === 'function') {
+              gtag('event', 'inicio_pagamento', {
+                send_to: 'G-HGRDGMTZQP',
+                transport_type: 'beacon'
+              });
+            }
+          } catch (erroAnalytics) {
+            console.warn('Falha no monitoramento do pagamento', erroAnalytics);
+          }
+        });
 
         form.reset()
 
