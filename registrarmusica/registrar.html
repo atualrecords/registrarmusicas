@@ -476,7 +476,7 @@
             </p>
           </div>
 
-          <a href="${linkPagamento}" target="_blank"
+          <a href="${linkPagamento}" target="_blank" onclick="if(typeof gtag === 'function') gtag('event', 'inicio_pagamento');"
             class="inline-block mt-6 bg-green-500 hover:bg-green-400 text-black font-bold px-8 py-4 rounded-2xl">
             Pagar agora
           </a>
