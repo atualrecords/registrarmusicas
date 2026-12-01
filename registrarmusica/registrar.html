@@ -360,6 +360,11 @@
           return
         }
 
+        // Analytics: envio valido do formulario, antes de criar o registro.
+        try {
+          if (typeof gtag === 'function') gtag('event', 'envio_registro');
+        } catch (analyticsError) { console.warn('Analytics:', analyticsError); }
+
         status('Gerando hash SHA-256...')
 
         const hashSHA256 = await gerarHashSHA256(arquivo)
